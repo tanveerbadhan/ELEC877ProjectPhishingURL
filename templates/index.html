@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing URL Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+        
+        .glass-panel {
+            background: rgba(31, 41, 55, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(75, 85, 99, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen flex flex-col">
+
+    <nav class="border-b border-gray-800 bg-gray-900/50 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-shield-halved text-blue-500 text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight text-white">Phishing URL Detector</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-white bg-gray-800">Scanner</a>
+                        <a href="#" class="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700">Model Specs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-6 relative overflow-hidden">
+        
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-3xl w-full space-y-8 z-10">
+            
+            <div class="glass-panel rounded-2xl p-8 shadow-2xl">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-extrabold sm:text-4xl mb-2">
+                        Check if a Link is Safe
+                    </h1>
+                    <p class="text-gray-400">
+                        Paste a website URL below to analyze it for potential phishing threats.
+                    </p>
+                </div>
+                <form action="/" method="POST" class="space-y-4">
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-link text-gray-500 group-focus-within:text-blue-500 transition-colors"></i>
+                        </div>
+                        <input type="text" name="url" id="url" required
+                            class="block w-full pl-10 pr-4 py-4 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-500 transition-all"
+                            placeholder="https://www.example.com">
+                    </div>
+
+                    <button type="submit"
+                        class="w-full flex justify-center items-center gap-2 py-4 px-4 border border-transparent rounded-lg shadow-sm text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 focus:ring-offset-gray-900 transition-all transform hover:scale-[1.01]">
+                        <i class="fa-solid fa-magnifying-glass"></i> 
+                        <span>Scan URL</span>
+                    </button>
+                </form>
+                {% if predict %}
+                <div class="mt-8 p-4 rounded-lg border animate-pulse transition-all duration-300
+                    {% if 'safe' in predict.lower() or 'legitimate' in predict.lower() or 'health' in predict.lower() %}
+                        border-green-500/50 bg-green-500/10 text-green-200
+                    {% else %}
+                        border-red-500/50 bg-red-500/10 text-red-200
+                    {% endif %}">
+                    
+                    <div class="flex items-center justify-center gap-3">
+                        <i class="fa-solid 
+                            {% if 'safe' in predict.lower() or 'legitimate' in predict.lower() or 'health' in predict.lower() %}
+                                fa-check-circle
+                            {% else %}
+                                fa-triangle-exclamation
+                            {% endif %} 
+                            text-xl"></i>
+                        <span class="text-lg font-semibold">{{ predict }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center text-gray-400 text-sm">
+                <div class="glass-panel p-4 rounded-xl hover:bg-gray-800/50 transition">
+                    <i class="fa-solid fa-robot text-blue-400 text-xl mb-2"></i>
+                    <h3 class="font-bold text-white mb-1">Dual Models</h3>
+                    <p>Logistic Regression (Active)<br> & Naive Bayes</p>
+                </div>
+                <div class="glass-panel p-4 rounded-xl hover:bg-gray-800/50 transition">
+                    <i class="fa-solid fa-bullseye text-yellow-400 text-xl mb-2"></i>
+                    <h3 class="font-bold text-white mb-1">High Accuracy</h3>
+                    <p>96.71% Accuracy on Test Data</p>
+                </div>
+                <div class="glass-panel p-4 rounded-xl hover:bg-gray-800/50 transition">
+                    <i class="fa-solid fa-database text-green-400 text-xl mb-2"></i>
+                    <h3 class="font-bold text-white mb-1">Massive Dataset</h3>
+                    <p>Trained on 549,346 URLs</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-800 py-6 bg-gray-900">
+        <div class="text-center text-gray-500 text-sm">
+            <p>&copy; 2025 Phishing URL Detector. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
